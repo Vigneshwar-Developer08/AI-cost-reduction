@@ -12,7 +12,7 @@ export function Card({ children, className, glass, onClick }: CardProps) {
     <div
       onClick={onClick}
       className={cn(
-        'rounded-xl border border-[var(--outline-variant)] shadow-sm transition-all duration-200',
+        'rounded-2xl border border-[var(--outline-variant)] shadow-[0_16px_40px_rgba(15,23,42,0.06)] transition-all duration-200',
         glass ? 'glass-card' : 'bg-[var(--surface-container-lowest)]',
         onClick && 'cursor-pointer hover:shadow-md hover:-translate-y-0.5',
         className

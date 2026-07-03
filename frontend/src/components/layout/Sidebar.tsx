@@ -20,8 +20,8 @@ export function Sidebar() {
   const navigate = useNavigate();
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-64 flex flex-col bg-[var(--surface-bright)] border-r border-[var(--outline-variant)] z-50 shadow-sm">
-      <div className="p-6 border-b border-[var(--outline-variant)]">
+    <aside className="fixed left-0 top-0 h-full w-64 flex flex-col bg-[var(--surface-container-lowest)]/95 border-r border-[var(--outline-variant)] z-50 shadow-[16px_0_40px_rgba(15,23,42,0.06)] backdrop-blur-xl">
+      <div className="p-6 border-b border-[var(--outline-variant)]/80">
         <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => navigate('/dashboard')}>
           <div className="w-8 h-8 bg-[var(--primary)] rounded-lg flex items-center justify-center flex-shrink-0">
             <Zap className="w-4 h-4 text-white" />
@@ -45,7 +45,7 @@ export function Sidebar() {
               cn(
                 'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200',
                 isActive
-                  ? 'bg-[var(--secondary-container)] text-[var(--primary)] border-l-4 border-[var(--primary)] pl-2.5'
+                  ? 'bg-[var(--primary-container)] text-[var(--primary)] shadow-sm border-l-4 border-[var(--primary)] pl-2.5'
                   : 'text-[var(--secondary)] hover:bg-[var(--surface-container)] hover:text-[var(--on-surface)] border-l-4 border-transparent pl-2.5'
               )
             }
@@ -80,7 +80,7 @@ export function Sidebar() {
       <div className="p-4 border-t border-[var(--outline-variant)] space-y-1">
         <button
           onClick={() => navigate('/dashboard/convert')}
-          className="w-full bg-[var(--primary)] text-[var(--on-primary)] py-2.5 px-4 rounded-xl text-sm font-bold hover:opacity-90 transition-opacity mb-2 flex items-center justify-center gap-2"
+          className="w-full bg-[var(--primary)] text-[var(--on-primary)] py-2.5 px-4 rounded-xl text-sm font-bold shadow-[0_12px_30px_rgba(79,70,229,0.24)] hover:opacity-90 transition-opacity mb-2 flex items-center justify-center gap-2"
         >
           <FileUp className="w-4 h-4" />
           New Conversion

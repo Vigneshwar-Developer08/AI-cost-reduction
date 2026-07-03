@@ -25,7 +25,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-[var(--background)] text-[var(--on-background)] font-sans">
 
       {/* ── Navbar ── */}
-      <nav className="flex justify-between items-center w-full px-6 h-16 sticky top-0 z-40 bg-[var(--surface)] border-b border-[var(--outline-variant)] backdrop-blur-md">
+      <nav className="flex justify-between items-center w-full px-6 h-16 sticky top-0 z-40 bg-[var(--surface-container-lowest)]/90 border-b border-[var(--outline-variant)] backdrop-blur-xl shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 bg-[var(--primary)] rounded-lg flex items-center justify-center">
             <Zap className="w-3.5 h-3.5 text-white" />
@@ -53,7 +53,7 @@ export default function LandingPage() {
           <div className="lg:w-1/2 space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--secondary-container)] text-[var(--primary)] text-xs font-bold uppercase tracking-wider"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--primary-container)] text-[var(--primary)] text-xs font-bold uppercase tracking-wider"
             >
               <Zap className="w-3 h-3" style={{ fill: 'currentColor' }} />
               Powered by Microsoft MarkItDown
@@ -103,7 +103,7 @@ export default function LandingPage() {
             initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 0.6 }}
             className="lg:w-1/2 relative"
           >
-            <div className="relative bg-[var(--surface-container-lowest)] rounded-2xl shadow-2xl border border-[var(--outline-variant)] p-8">
+            <div className="panel-surface relative rounded-[28px] p-8">
               <div className="grid grid-cols-4 gap-3 items-center">
                 {[
                   { icon: '📄', label: 'PDF / DOCX\nPPTX / IMG', delay: 0, bg: 'var(--secondary-container)' },
@@ -152,7 +152,7 @@ export default function LandingPage() {
             {/* Large card */}
             <motion.div
               custom={0} initial="hidden" whileInView="show" variants={fadeUp} viewport={{ once: true }}
-              className="md:col-span-2 p-7 rounded-2xl bg-[var(--surface-bright)] border border-[var(--outline-variant)] shadow-sm hover:shadow-md transition-shadow group"
+              className="md:col-span-2 p-7 rounded-[24px] panel-surface hover:shadow-[0_20px_50px_rgba(15,23,42,0.08)] transition-shadow group"
             >
               <div className="flex flex-col md:flex-row gap-6 items-center">
                 <div className="flex-1 space-y-3">
@@ -167,7 +167,7 @@ export default function LandingPage() {
                 <div className="w-full md:w-48 h-32 bg-[var(--surface-container)] rounded-xl flex items-center justify-center overflow-hidden">
                   <div className="flex gap-2 p-3">
                     {['PDF', 'DOCX', 'PPTX'].map((t) => (
-                      <div key={t} className="w-10 h-12 bg-white rounded-lg shadow-sm border border-[var(--outline-variant)] flex items-center justify-center text-[9px] font-bold text-[var(--primary)]">{t}</div>
+                      <div key={t} className="w-10 h-12 bg-[var(--surface-container-lowest)] rounded-lg shadow-sm border border-[var(--outline-variant)] flex items-center justify-center text-[9px] font-bold text-[var(--primary)]">{t}</div>
                     ))}
                   </div>
                 </div>
@@ -183,7 +183,7 @@ export default function LandingPage() {
               <motion.div
                 key={title}
                 custom={delay} initial="hidden" whileInView="show" variants={fadeUp} viewport={{ once: true }}
-                className="p-7 rounded-2xl bg-[var(--surface-container-lowest)] border border-[var(--outline-variant)] shadow-sm hover:shadow-md transition-shadow"
+                className="p-7 rounded-[24px] panel-surface hover:shadow-[0_20px_50px_rgba(15,23,42,0.08)] transition-shadow"
               >
                 <div className="w-11 h-11 bg-[var(--secondary-container)] rounded-xl flex items-center justify-center mb-4">{icon}</div>
                 <h3 className="font-bold mb-2">{title}</h3>
@@ -205,12 +205,12 @@ export default function LandingPage() {
 
         {/* ── How It Works ── */}
         <section id="how-it-works" className="py-20">
-          <div className="bg-[var(--surface-container-low)] rounded-3xl px-8 py-16">
-            <div className="text-center mb-12">
+          <div className="bg-[var(--surface-container-low)] rounded-[2rem] px-6 py-12 md:px-10 md:py-14">
+            <div className="text-center mb-10">
               <h2 className="text-3xl font-black mb-3">How It Works</h2>
               <p className="text-[var(--secondary)]">Four simple steps to superior AI context.</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
               {[
                 { step: '1', title: 'Upload', desc: 'Drop your PDF, Word, or PowerPoint files into the dashboard.' },
                 { step: '2', title: 'Convert', desc: 'Our engine parses structure and metadata using Microsoft MarkItDown.' },
@@ -220,13 +220,13 @@ export default function LandingPage() {
                 <motion.div
                   key={step}
                   custom={i} initial="hidden" whileInView="show" variants={fadeUp} viewport={{ once: true }}
-                  className="text-center space-y-3"
+                  className="rounded-[24px] bg-[var(--surface-bright)] border border-[var(--outline-variant)] shadow-[0_18px_40px_rgba(15,23,42,0.08)] p-6 text-center"
                 >
-                  <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mx-auto shadow-sm border border-[var(--outline-variant)]">
-                    <span className="text-xl font-black text-[var(--primary)]">{step}</span>
+                  <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-container-low)] text-[var(--primary)] font-black text-lg shadow-sm">
+                    {step}
                   </div>
-                  <h4 className="font-bold">{title}</h4>
-                  <p className="text-sm text-[var(--secondary)] leading-relaxed">{desc}</p>
+                  <h4 className="text-base font-bold text-[var(--on-background)] mb-2">{title}</h4>
+                  <p className="text-sm text-[var(--secondary)] leading-7">{desc}</p>
                 </motion.div>
               ))}
             </div>

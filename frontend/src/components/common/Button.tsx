@@ -13,11 +13,11 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<Variant, string> = {
   primary:
-    'bg-[var(--primary)] text-[var(--on-primary)] hover:opacity-90 shadow-md hover:shadow-lg hover:-translate-y-0.5',
+    'bg-[var(--primary)] text-[var(--on-primary)] hover:opacity-90 shadow-[0_12px_30px_rgba(79,70,229,0.24)] hover:shadow-[0_16px_36px_rgba(79,70,229,0.28)] hover:-translate-y-0.5',
   secondary:
-    'bg-[var(--secondary-container)] text-[var(--on-secondary-container)] hover:opacity-90',
+    'bg-[var(--secondary-container)] text-[var(--on-secondary-container)] hover:bg-[var(--surface-container-high)]',
   outline:
-    'border border-[var(--outline)] text-[var(--primary)] hover:bg-[var(--surface-container-low)]',
+    'border border-[var(--outline-variant)] bg-[var(--surface-container-lowest)] text-[var(--primary)] hover:bg-[var(--surface-container)]',
   ghost:
     'text-[var(--secondary)] hover:bg-[var(--surface-container)] hover:text-[var(--on-surface)]',
   danger:

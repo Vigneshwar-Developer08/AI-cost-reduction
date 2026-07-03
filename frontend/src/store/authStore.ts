@@ -17,7 +17,7 @@ export const useAuthStore = create<AuthStore>()(
     (set) => ({
       user: null,
       session: null,
-      theme: 'system',
+      theme: 'light',
       isAuthenticated: false,
 
       setAuth: (user, session) =>
