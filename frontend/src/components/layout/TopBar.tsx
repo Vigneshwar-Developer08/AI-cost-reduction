@@ -17,9 +17,12 @@ export function TopBar() {
   const title = PAGE_TITLES[pathname] ?? 'Dashboard';
 
   return (
-    <header className="flex items-center justify-between h-16 px-6 bg-[var(--surface)] border-b border-[var(--outline-variant)] sticky top-0 z-40 backdrop-blur-sm">
+    <header className="flex items-center justify-between h-16 px-6 bg-[var(--surface-container-lowest)]/90 border-b border-[var(--outline-variant)] sticky top-0 z-40 backdrop-blur-xl">
       {/* Page title */}
-      <span className="text-sm font-medium text-[var(--secondary)]">{title}</span>
+      <div className="flex items-center gap-3">
+        <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[var(--primary)]" />
+        <span className="text-sm font-semibold text-[var(--on-surface)]">{title}</span>
+      </div>
 
       {/* Right actions */}
       <div className="flex items-center gap-3">
@@ -29,7 +32,7 @@ export function TopBar() {
           <img
             src={user.avatar}
             alt={user.name}
-            className="w-8 h-8 rounded-full object-cover border-2 border-[var(--outline-variant)] cursor-pointer hover:border-[var(--primary)] transition-colors"
+            className="w-9 h-9 rounded-full object-cover border-2 border-[var(--outline-variant)] cursor-pointer shadow-sm hover:border-[var(--primary)] transition-colors"
             title={user.name}
           />
         )}

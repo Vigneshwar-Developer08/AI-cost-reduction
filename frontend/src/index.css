@@ -4,10 +4,10 @@
 /* ── Stitch Design Tokens ── */
 :root {
   /* Primary */
-  --primary: #3525cd;
+  --primary: #4f46e5;
   --on-primary: #ffffff;
-  --primary-container: #4f46e5;
-  --primary-fixed: #e2dfff;
+  --primary-container: #eef2ff;
+  --primary-fixed: #e0e7ff;
   --primary-fixed-dim: #c3c0ff;
   --inverse-primary: #c3c0ff;
   --on-primary-fixed: #0f0069;
@@ -35,22 +35,22 @@
   --on-tertiary-container: #ffd2be;
 
   /* Surface */
-  --surface: #f8f9ff;
-  --surface-bright: #f8f9ff;
-  --surface-dim: #cbdbf5;
-  --surface-variant: #d3e4fe;
-  --surface-tint: #4d44e3;
-  --surface-container: #e5eeff;
-  --surface-container-low: #eff4ff;
-  --surface-container-high: #dce9ff;
-  --surface-container-highest: #d3e4fe;
+  --surface: #f7f9ff;
+  --surface-bright: #ffffff;
+  --surface-dim: #eef2f7;
+  --surface-variant: #e7edff;
+  --surface-tint: #4f46e5;
+  --surface-container: #f4f7ff;
+  --surface-container-low: #fcfdff;
+  --surface-container-high: #edf3ff;
+  --surface-container-highest: #e4ebff;
   --surface-container-lowest: #ffffff;
   --inverse-surface: #213145;
   --inverse-on-surface: #eaf1ff;
   --on-surface: #0b1c30;
   --on-surface-variant: #464555;
   --on-background: #0b1c30;
-  --background: #f8f9ff;
+  --background: #f5f7ff;
 
   /* Outline */
   --outline: #777587;
@@ -185,7 +185,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: 'Inter', system-ui, sans-serif;
-  background-color: var(--background);
+  background: radial-gradient(circle at top left, #ffffff 0%, var(--background) 45%, #eef2ff 100%);
   color: var(--on-background);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -193,6 +193,19 @@ body {
 }
 
 #root { min-height: 100vh; }
+
+.panel-surface {
+  background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(247,250,255,0.95));
+  border: 1px solid rgba(79, 70, 229, 0.12);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.dark .panel-surface {
+  background: linear-gradient(135deg, rgba(26,34,48,0.94), rgba(18,24,36,0.96));
+  border-color: rgba(255,255,255,0.08);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.24);
+}
 
 /* ── Glass Card ── */
 .glass-card {
